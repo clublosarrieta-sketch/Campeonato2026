@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Posiciones - Campeonato Infantil</title>
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contenedor-principal {
+            width: 100%;
+            max-width: 800px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .titulo-campeonato {
+            background-color: #1e3a8a; /* Azul deportivo */
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Menú de Pestañas (Categorías) */
+        .menu-pestanas {
+            display: flex;
+            flex-wrap: wrap;
+            background-color: #111827;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .pestana {
+            flex: 1;
+            min-width: 80px;
+            padding: 15px 10px;
+            text-align: center;
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .pestana:hover {
+            color: #ffffff;
+            background-color: #1f2937;
+        }
+
+        .pestana.activa {
+            color: #ffffff;
+            background-color: #2563eb; /* Azul brillante para pestaña activa */
+        }
+
+        /* Estilos de la Tabla */
+        .seccion-tabla {
+            display: none;
+        }
+
+        .seccion-tabla.activa {
+            display: block;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th, td {
+            padding: 14px 10px;
+            font-size: 15px;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        tr {
+            border-bottom: 1px solid #e2e8f0;
+            transition: background-color 0.2s;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Alineación especial para el equipo */
+        .col-equipo {
+            text-align: left;
+            font-weight: bold;
+        }
+
+        /* Resaltar posiciones altas */
+        tr:nth-child(1) .col-pos, tr:nth-child(2) .col-pos {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        .col-pts {
+            font-weight: bold;
+            color: #1e3a8a;
+            background-color: #eff6ff;
+        }
+
+        /* Adaptabilidad móvil */
+        @media (max-width: 600px) {
+            th, td {
+                padding: 10px 6px;
+                font-size: 13px;
+            }
+            .ocultar-movil {
+                display: none;
+            }
+            .pestana {
+                padding: 12px 5px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor-principal">
+    <h2 class="titulo-campeonato">Tabla de Posiciones</h2>
+    
+    <div class="menu-pestanas">
+        <button class="pestana activa" onclick="cambiarCategoria('sub10')">SUB 10</button>
+        <button class="pestana" onclick="cambiarCategoria('sub12')">SUB 12</button>
+        <button class="pestana" onclick="cambiarCategoria('sub14')">SUB 14</button>
+        <button class="pestana" onclick="cambiarCategoria('sub16')">SUB 16</button>
+    </div>
+
+    <div id="sub10" class="seccion-tabla activa">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pos</th>
+                    <th class="col-equipo">Equipo</th>
+                    <th>PJ</th>
+                    <th class="ocultar-movil">G</th>
+                    <th class="ocultar-movil">E</th>
+                    <th class="ocultar-movil">P</th>
+                    <th>GF</th>
+                    <th>GC</th>
+                    <th>DG</th>
+                    <th class="col-pts">Pts</th>
+                </tr>
+            </thead>
+            <tbody id="body-sub10"></tbody>
+        </table>
+    </div>
+
+    <div id="sub12" class="seccion-tabla">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pos</th>
+                    <th class="col-equipo">Equipo</th>
+                    <th>PJ</th>
+                    <th class="ocultar-movil">G</th>
+                    <th class="ocultar-movil">E</th>
+                    <th class="ocultar-movil">P</th>
+                    <th>GF</th>
+                    <th>GC</th>
+                    <th>DG</th>
+                    <th class="col-pts">Pts</th>
+                </tr>
+            </thead>
+            <tbody id="body-sub12"></tbody>
+        </table>
+    </div>
+
+    <div id="sub14" class="seccion-tabla">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pos</th>
+                    <th class="col-equipo">Equipo</th>
+                    <th>PJ</th>
+                    <th class="ocultar-movil">G</th>
+                    <th class="ocultar-movil">E</th>
+                    <th class="ocultar-movil">P</th>
+                    <th>GF</th>
+                    <th>GC</th>
+                    <th>DG</th>
+                    <th class="col-pts">Pts</th>
+                </tr>
+            </thead>
+            <tbody id="body-sub14"></tbody>
+        </table>
+    </div>
+
+    <div id="sub16" class="seccion-tabla">
+        <table>
+            <thead>
+                <tr>
+                    <th>Pos</th>
+                    <th class="col-equipo">Equipo</th>
+                    <th>PJ</th>
+                    <th class="ocultar-movil">G</th>
+                    <th class="ocultar-movil">E</th>
+                    <th class="ocultar-movil">P</th>
+                    <th>GF</th>
+                    <th>GC</th>
+                    <th>DG</th>
+                    <th class="col-pts">Pts</th>
+                </tr>
+            </thead>
+            <tbody id="body-sub16"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Datos SUB 10
+    const datosSub10 = [
+        { nombre: "Alex Núñez",     pj: 5, g: 4, e: 0, p: 1, gf: 0, gc: 0, pts: 12 },
+        { nombre: "Villa comercio", pj: 5, g: 3, e: 0, p: 2, gf: 0, gc: 0, pts: 9 },
+        { nombre: "Ambassadors",    pj: 4, g: 2, e: 0, p: 2, gf: 0, gc: 0, pts: 6 },
+        { nombre: "Los Arrieta",    pj: 5, g: 2, e: 0, p: 3, gf: 0, gc: 0, pts: 6 },
+        { nombre: "El abrazo",      pj: 3, g: 2, e: 0, p: 1, gf: 0, gc: 0, pts: 6 },
+        { nombre: "Reyes del valle",pj: 5, g: 0, e: 0, p: 5, gf: 0, gc: 0, pts: 0 }
+    ];
+
+    // Datos SUB 12
+    const datosSub12 = [
+        { nombre: "Los Arrieta",     pj: 5, g: 3, e: 2, p: 0, gf: 0, gc: 0, pts: 11 },
+        { nombre: "Villa comercio",  pj: 4, g: 3, e: 1, p: 0, gf: 0, gc: 0, pts: 10 },
+        { nombre: "El abrazo",       pj: 4, g: 3, e: 0, p: 1, gf: 0, gc: 0, pts: 9 },
+        { nombre: "Reyes del valle", pj: 5, g: 2, e: 1, p: 2, gf: 0, gc: 0, pts: 7 },
+        { nombre: "Alex Núñez",      pj: 5, g: 1, e: 0, p: 4, gf: 0, gc: 0, pts: 3 },
+        { nombre: "Ambassadors",     pj: 5, g: 0, e: 0, p: 5, gf: 0, gc: 0, pts: 0 }
+    ];
+
+    // Datos SUB 14
+    const datosSub14 = [
+        { nombre: "Los Arrieta",     pj: 5, g: 4, e: 0, p: 1, gf: 0, gc: 0, pts: 12 },
+        { nombre: "Ambassadors",     pj: 4, g: 2, e: 1, p: 1, gf: 0, gc: 0, pts: 7 },
+        { nombre: "Alex Núñez",      pj: 5, g: 2, e: 1, p: 2, gf: 0, gc: 0, pts: 7 },
+        { nombre: "El abrazo",       pj: 3, g: 2, e: 0, p: 1, gf: 0, gc: 0, pts: 6 },
+        { nombre: "Villa comercio",  pj: 4, g: 2, e: 0, p: 2, gf: 0, gc: 0, pts: 6 },
+        { nombre: "Reyes del valle", pj: 5, g: 0, e: 0, p: 5, gf: 0, gc: 0, pts: 0 }
+    ];
+
+    // Datos SUB 16
+    const datosSub16 = [
+        { nombre: "Alex Núñez",      pj: 5, g: 4, e: 0, p: 1, gf: 0, gc: 0, pts: 12 },
+        { nombre: "Los Arrieta",     pj: 5, g: 3, e: 0, p: 2, gf: 0, gc: 0, pts: 9 },
+        { nombre: "Villa comercio",  pj: 4, g: 3, e: 0, p: 1, gf: 0, gc: 0, pts: 9 },
+        { nombre: "Ambassadors",     pj: 4, g: 1, e: 0, p: 3, gf: 0, gc: 0, pts: 3 },
+        { nombre: "Reyes del valle", pj: 5, g: 1, e: 0, p: 4, gf: 0, gc: 0, pts: 3 },
+        { nombre: "El abrazo",       pj: 3, g: 0, e: 0, p: 3, gf: 0, gc: 0, pts: 0 }
+    ];
+
+    // Función para renderizar filas organizadas por puntaje
+    function renderizarTabla(datos, elementId) {
+        datos.sort((a, b) => b.pts - a.pts);
+        
+        const tbody = document.getElementById(elementId);
+        tbody.innerHTML = "";
+
+        datos.forEach((equipo, index) => {
+            const difGoles = equipo.gf - equipo.gc;
+            const dgTexto = difGoles > 0 ? `+${difGoles}` : difGoles;
+
+            const fila = `
+                <tr>
+                    <td class="col-pos">${index + 1}</td>
+                    <td class="col-equipo">${equipo.nombre}</td>
+                    <td>${equipo.pj}</td>
+                    <td class="ocultar-movil">${equipo.g}</td>
+                    <td class="ocultar-movil">${equipo.e}</td>
+                    <td class="ocultar-movil">${equipo.p}</td>
+                    <td>${equipo.gf}</td>
+                    <td>${equipo.gc}</td>
+                    <td>${dgTexto}</td>
+                    <td class="col-pts">${equipo.pts}</td>
+                </tr>
+            `;
+            tbody.innerHTML += fila;
+        });
+    }
+
+    // Carga de todas las tablas
+    renderizarTabla(datosSub10, 'body-sub10');
+    renderizarTabla(datosSub12, 'body-sub12');
+    renderizarTabla(datosSub14, 'body-sub14');
+    renderizarTabla(datosSub16, 'body-sub16');
+
+    // Controlador del cambio entre pestañas
+    function cambiarCategoria(idCategoria) {
+        document.querySelectorAll('.seccion-tabla').forEach(tabla => tabla.classList.remove('activa'));
+        document.querySelectorAll('.pestana').forEach(btn => btn.classList.remove('activa'));
+
+        document.getElementById(idCategoria).classList.add('activa');
+        event.currentTarget.classList.add('activa');
+    }
+</script>
+
+</body>
+</html>
